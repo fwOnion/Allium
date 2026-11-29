@@ -11,7 +11,7 @@
 ---
 
 > [!WARNING]
-> Allium includes optional advanced features involving process memory, local monitoring, hosts-file changes, and certificate material. Enable only features that are understood and authorized for the system and account being used.
+> Allium can apply process-memory values and monitor local state. HTTPS/proxy features are disabled in v1.0.1; retained certificate material from older versions remains sensitive.
 
 ## Beginner risk summary
 
@@ -29,7 +29,7 @@ Memory mode reads or writes supported values in a running Roblox process. Compat
 
 ### HTTPS interception
 
-HTTPS interception is the highest-impact optional feature. It can modify the local hosts file and install local certificate-authority material. Incorrect handling of certificate material can create security risk.
+HTTPS interception, proxy controls and related runtime operations are disabled in v1.0.1. Do not install certificates or redirect traffic to enable them.
 
 ### Diagnostics
 
@@ -39,7 +39,7 @@ Logs, dumps, settings, profiles, caches, and diagnostic bundles can reveal local
 
 ## Administrator access
 
-Allium setup requests administrator access for system-level actions such as dependency installation, font installation, execution-policy changes, and supported hosts or certificate operations.
+Allium setup requests administrator access for system-level actions such as dependency installation, font installation and execution-policy changes. v1.0.1 does not enable HTTPS/proxy or create new certificate-authority material through its normal workflow.
 
 Allium itself can also request elevation during launch.
 
@@ -102,7 +102,7 @@ Depending on enabled features, the folder can contain:
 - Dumps
 - Address and pattern data
 - Backups
-- Certificate-related material
+- Certificate-related material retained from earlier releases
 
 Treat the complete `data` folder as private by default.
 
@@ -132,6 +132,8 @@ Consider disabling watchdog while:
 
 ## Process-memory application
 
+Memory application prefers validated local addresses, may use strictly version-matched backup offsets, and requires write-byte-count and readback verification before reporting scalar success. JSON persistence is separate. Verification does not promise every flag's in-game effect.
+
 Memory mode can:
 
 - Identify a running Roblox process
@@ -150,48 +152,13 @@ Risks include:
 
 Use memory mode only where authorized. Restart the affected application if behavior becomes unstable.
 
-## Hosts-file changes
+## Legacy hosts and certificate state
 
-Optional interception setup can add or remove Allium-managed entries in the Windows hosts file.
+HTTPS/proxy features are disabled in v1.0.1. The release does not automatically undo hosts entries, certificates or backups created by earlier versions. Disabling the feature is not proof that earlier system state was removed.
 
-Hosts-file changes can redirect network names on the local computer. Review installed entries and disable the feature before attributing unrelated connectivity problems to the network or service.
+If old routing or certificate changes are suspected, preserve private backups and identify the exact Allium-managed entries before changing them. Do not remove unrelated certificates or hosts entries, and do not follow untrusted cleanup commands. Ask for help with sanitized details.
 
-Allium includes backup and restoration logic for supported modifications, but backups should be reviewed rather than assumed to cover every external change.
-
-## Local certificate authority
-
-Optional HTTPS interception can create or install local certificate-authority material.
-
-> [!CAUTION]
-> A certificate-authority private key must remain private. Anyone who obtains that key may be able to misuse certificates created from it.
-
-Never share:
-
-- PFX or P12 files
-- PEM private keys
-- Certificate private-key exports
-- Passwords protecting certificate bundles
-- Complete certificate data folders
-
-Remove Allium-managed certificate material when interception is no longer required.
-
-## HTTPS interception
-
-HTTPS interception can affect traffic routed through the configured local mechanism.
-
-Before enabling it:
-
-1. Read the settings shown in Allium.
-2. Confirm that the computer and account are authorized for the operation.
-3. Close unrelated sensitive applications.
-4. Understand how to disable interception and remove certificate material.
-5. Avoid collecting unrelated traffic or data.
-
-<p align="center">
-  <a href="https://github.com/fwOnion/Allium/blob/main/docs/screenshots/settings-https.png">
-    <img src="https://raw.githubusercontent.com/fwOnion/Allium/main/docs/screenshots/settings-https.png" alt="Allium HTTPS interception settings" width="100%">
-  </a>
-</p>
+Keep PFX/P12 files, PEM private keys, passwords and complete certificate folders private. Do not upload them with a bug report. The legacy HTTPS screenshot is not a current v1.0.1 setup instruction.
 
 ## Dumps and diagnostics
 
