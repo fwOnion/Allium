@@ -25,6 +25,31 @@ Add notable changes here as they are merged. Remove empty categories when prepar
 ### Security
 -->
 
+## [1.0.1] - YYYY-MM-DD
+
+Mini correction update.
+
+### Fixed
+
+- Local FastFlag scanning, runtime type detection and writable storage resolution.
+- Cold Apply resolution with local priority and compatible version-matched backup offsets.
+- Scalar memory writes require the expected byte count and matching readback; verified, missing, failed and skipped outcomes remain distinct.
+- Froststrap and supported bootstrapper detection, saved selection, player launching and custom executable state.
+- Settings opening, launch-popup layout, relaunch warnings and duplicate completion reporting.
+- Flags and dump persistence reporting, atomic-write failure handling and canceled dumper cleanup.
+- Setup elevation option forwarding and picker-owner cleanup on exceptions.
+
+### Changed
+
+- Release scripts are named `Allium-1.0.1.ps1` and `Allium-Setup-1.0.1.ps1`.
+- Setup prefers `Allium-<its version>.ps1` beside itself, with `Allium.ps1` as a fallback.
+- The release ZIP includes the two versioned scripts and `LICENSE`; `SHA256SUMS.txt` remains a separate asset.
+- Repository automation and maintenance helper folders were removed; releases are prepared and published manually.
+
+### Removed
+
+- HTTPS/proxy controls and runtime functionality are disabled for this release. Existing hosts/certificate state is not automatically removed.
+
 ## [1.0.0] - 2026-07-31
 
 Allium v1.0.0 is the first public release.
