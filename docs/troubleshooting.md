@@ -1,6 +1,6 @@
 <div align="center">
 
-# Allium troubleshooting FAQ
+# Allium Troubleshooting FAQ
 
 ### Quick answers for setup, launch, editing, monitoring, and advanced tools
 
@@ -14,14 +14,14 @@
 
 Before using the FAQ:
 
-1. Confirm `Allium-Setup.ps1` and `Allium.ps1` are in the same extracted folder.
+1. Confirm the matching versioned scripts are in the same extracted folder. Setup also accepts `Allium.ps1` as its unversioned fallback.
 2. Do not run either script from inside the ZIP preview.
 3. Use the latest official release.
 4. Run setup again and approve administrator prompts.
 5. Run verification from PowerShell 7:
 
 ```powershell
-pwsh -NoProfile -File .\Allium-Setup.ps1 -Verify
+pwsh -NoProfile -File .\Allium-Setup-1.0.1.ps1 -Verify
 ```
 
 ---
@@ -45,7 +45,7 @@ Also confirm the filename ends in `.ps1`, not `.ps1.txt`. In File Explorer, enab
 - Run setup from PowerShell 7 to keep the error visible:
 
 ```powershell
-pwsh -NoProfile -File .\Allium-Setup.ps1
+pwsh -NoProfile -File .\Allium-Setup-1.0.1.ps1
 ```
 
 - Check whether Windows Security or another security product blocked the script or a dependency.
@@ -84,13 +84,9 @@ Get-InstalledPSResource -Name WinUIShell -Scope AllUsers
 
 Allium does not automatically update WinUIShell after installation.
 
-## Why does ZstdSharp fail to load?
+## Do I need ZstdSharp for HTTPS interception?
 
-- Run setup again with internet access.
-- Confirm the Allium folder is writable.
-- Check whether security software quarantined the dependency.
-- Do not download replacement DLLs from unofficial sites.
-- Run verification again.
+HTTPS/proxy functionality is disabled in v1.0.1. Do not install unofficial DLLs or certificate workarounds to enable it. Existing dependency files from an earlier version are not a reason to enable interception.
 
 ## Why do the Allium fonts look wrong?
 
@@ -115,10 +111,12 @@ Allium does not automatically update WinUIShell after installation.
 Direct diagnostic launch:
 
 ```powershell
-pwsh -NoProfile -File .\Allium.ps1
+pwsh -NoProfile -File .\Allium-1.0.1.ps1
 ```
 
 ## What should appear after setup?
+
+This screenshot is from an earlier release; current labels may differ.
 
 The first Allium interface should be the launcher menu:
 
@@ -155,6 +153,9 @@ The first Allium interface should be the launcher menu:
 
 ## Why is my bootstrapper not detected?
 
+Detection covers supported layouts for Froststrap, Fishstrap, Bubblestrap, Bloxstrap and Voidstrap. A valid saved selection is preferred; otherwise the priority is Froststrap, Fishstrap, Bubblestrap, Bloxstrap, Voidstrap, then the default Player. **Open <name>** opens the selected manager/custom executable; **Launch Roblox** resolves its Player installation.
+
+
 - Confirm the bootstrapper is installed.
 - Confirm its path has not changed.
 - Use Allium’s custom-bootstrapper option to select the executable.
@@ -164,25 +165,15 @@ The first Allium interface should be the launcher menu:
 
 # FastFlag editor FAQ
 
-## Why are FastFlags not being written/do not appear to apply?
+## Why are FastFlags not being written or having an effect?
 
-- Some FFlags will require a new Roblox session or game relaunch. Static FastFlags are normally read during startup or initialization. Changing a static flag while Roblox is already running may not change the current session. Close Roblox completely and launch it again after applying the flag. Some behavior can also depend on joining a new game or creating a fresh client state.
-- Dynamic FastFlags are designed to support runtime changes. Allium’s supported memory-application and HTTPS Interception workflow can apply supported dynamic values to the running Roblox process when address acquisition and validation succeed. “Dynamic” does not guarantee that every visible effect changes immediately. 
-- Confirm names and values are valid. For example, ensure that your list meets none of the following:
-  > - True or False supplied to an integer flag
-  > - Text supplied to a numeric flag
-  > - A number outside the useful range
-  > - A misspelled flag name
-  > - Conflicting flags
-  > - Duplicate entries with different values
+Check the flag's exact name, supported type and value. Saving JSON and applying memory are separate operations. For live application, keep Roblox running and enable Memory Write.
 
-- Use the editor’s clean-list action.
-- Confirm Roblox client settings can be located.
-- If using Memory Writing, ensure that you have ran a dump first (open the Allium Settings, head over to the FFlag Dumper tab, locate the "Run dump" card, and press "Dump now"). Then, retry applying your FFlags.
-- If using HTTPS Interception. ensure that HTTS Interception is enabled and the certificate is installed. If this is your first time using HTTPS Interception, then you may have to wait a few minutes for the proxy to properly start up in order for your FFlags to actually apply to Roblox.
-- Close Roblox before testing file-based changes.
-- Check whether watchdog or another tool rewrites the same file.
-- Review Allium’s console log.
+Apply automatically attempts a local live scan when needed; you do not have to run the dumper first. Compatible version-matched backup offsets can supplement missing or unusable local entries. If most flags remain missing, select **Open Settings**, open **FFlag Dumper**, run **Dump now**, and retry. Invalid names remain missing.
+
+Green flag names indicate successful memory application of the current values, including matching readback. Green numeric value text is a separate type color. Missing/failed flags are red; skipped entries are not verified successes. A verified write does not guarantee a visible effect, continued value retention or support for every flag. Some behavior may require a fresh game or process.
+
+Review the verified, missing, failed and skipped results. If the result and observed behavior disagree, enable Debug logging, reproduce with the smallest list, and save a sanitized excerpt before running another dump. Do not delete your data folder to troubleshoot.
 
 ## How can I tell whether a FastFlag is dynamic or static?
 - Roblox FastFlag names commonly use a prefix that describes both the value type and whether the value is dynamic. A leading "D" indicates the dynamic form. Therefore:
@@ -191,12 +182,11 @@ The first Allium interface should be the launcher menu:
 
 - Dynamic flags are capable of updating after initialization. 
 
-## What should I do if all my FastFlags appear red when I apply them?
-- Ensure that Roblox is running.
-- Offset sources failed or did not reach agreement.
-- If using Memory Writing, ensure that you have ran a dump first (open the Allium Settings, head over to the FFlag Dumper tab, locate the "Run dump" card, and press "Dump now"). Then, retry applying your FFlags.
-- If using HTTPS Interception. ensure that HTTS Interception is enabled and the certificate is installed. If this is your first time using HTTPS Interception, then you may have to wait a few minutes for the proxy to properly start up in order for your FFlags to actually apply to Roblox.
-- Allium lacks the required administrator access. Attempt to relaunch Allium with the proper privileges. 
+## What should I do if flags appear red?
+
+Confirm Roblox is running and Allium has the required access. Check exact names and types, the active client version, and the Apply result. Wrong-version or conflicted external data is rejected. If local and compatible fallback resolution are insufficient, run **Settings → FFlag Dumper → Dump now** and retry.
+
+Report a minimal reproducible case with sanitized logs if it persists. Do not try to activate HTTPS interception or install a certificate for v1.0.1.
 
 ## Why does JSON import fail?
 
@@ -262,45 +252,11 @@ Watchdog or periodic reapplication may be writing the configured FastFlags back 
 
 ## Why does memory application not change a value?
 
-- Ensure that you have ran a dump first (open the Allium Settings, head over to the FFlag Dumper tab, locate the "Run dump" card, and press "Dump now"). Then, retry applying your FFlags.
-- Confirm address validation passed.
-- Confirm the FastFlag type and selected mode are compatible.
-- Confirm Roblox has not restarted since acquisition.
-- Try one supported flag before a batch.
-- Review the console log.
-- Treat a Roblox update as a possible compatibility change.
+Apply first tries local resolution, then compatible backup data where allowed. Missing entries, unsupported types, validation failures and failed readback are not verified successes. Check the result and process version, then use the dumper if the warning recommends it.
 
----
+## HTTPS/proxy status
 
-# HTTPS interception FAQ
-
-> [!CAUTION]
-> Do not improvise certificate or private-key commands from untrusted sources.
-
-## Why does HTTPS interception or certificate setup fail?
-
-- Confirm setup and Allium have administrator approval.
-- Review HTTPS status in settings.
-- Confirm the hosts file is writable.
-- Check whether security software blocks local certificate installation.
-- Stop interception before reinstalling certificate material.
-- Remove only Allium-managed entries and certificates.
-- Read [Security and privacy](security-and-privacy.md).
-
-## Is it safe to share the certificate files?
-
-No. Do not share PFX, P12, PEM private keys, passwords, or complete certificate folders. Use GitHub private vulnerability reporting for security issues.
-
-## Why is HTTPS Interception not modifying FFlags to Roblox?
-- Ensure that HTTS Interception is enabled and the certificate is installed.
-- If this is your first time using HTTPS Interception, then you may have to wait a few minutes for the proxy to properly start up in order for your FFlags to actually apply to Roblox.
-
-## Why does HTTPS interception cause connection issues in Roblox?
-- Allium’s optional HTTPS interception feature can modify local network routing and certificate state. Roblox connectivity can fail when traffic is redirected but the local interception service is unavailable or unable to complete the connection.
-- First, ensure that the FFlags that you are using are not causing this issue. Remove all of your current FFlags and apply a known, untroublesome FFlag, and test again.
-- Ensure that another proxy, VPN, DNS filter, or hosts-file manager is not conflicting with Allium.
-- Attempt to reset the HTTPS state. Re-enable HTTPS Interception and reinstall the certificate afterwards.
-- As a last resort, reset the HTTPS state and keep HTTPS Interception disabled. If normal connectivity returns after interception is disabled, keep interception off while collecting sanitized diagnostics.
+HTTPS interception and proxy controls are disabled in v1.0.1. There is no supported enable/certificate workaround in this release. Earlier hosts and certificate state may remain; see [Security and privacy](security-and-privacy.md). Never share private keys or complete certificate folders.
 
 ---
 
@@ -325,7 +281,7 @@ No. Do not share PFX, P12, PEM private keys, passwords, or complete certificate 
 - Do not manually delete certificate material without identifying it.
 
 ```powershell
-pwsh -NoProfile -File .\Allium-Setup.ps1 -Uninstall
+pwsh -NoProfile -File .\Allium-Setup-1.0.1.ps1 -Uninstall
 ```
 
 ## Where is my uninstall backup?
