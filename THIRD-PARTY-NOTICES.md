@@ -52,14 +52,9 @@ Allium's MIT license applies to Allium itself. Third-party software, fonts, serv
 - **License:** Refer to the upstream package and repository notices
 - **Bundled in the release ZIP:** No
 
-### ZstdSharp.Port 0.8.8
+### Legacy ZstdSharp references
 
-- **Purpose:** Provides Zstandard decompression support used by supported Allium data workflows.
-- **Distribution model:** Downloaded by setup into Allium's local dependency folder.
-- **Upstream:** [oleg-st/ZstdSharp](https://github.com/oleg-st/ZstdSharp)
-- **Package:** [ZstdSharp.Port 0.8.8 on NuGet](https://www.nuget.org/packages/ZstdSharp.Port/0.8.8)
-- **License:** MIT
-- **Bundled in the release ZIP:** No
+Earlier releases referenced [ZstdSharp](https://github.com/oleg-st/ZstdSharp) and the MIT-licensed ZstdSharp.Port 0.8.8 package for HTTPS decompression. HTTPS/proxy runtime functionality and its dependency bootstrap are disabled in v1.0.1. No ZstdSharp binary is bundled in the release ZIP.
 
 ## Fonts
 
@@ -90,11 +85,16 @@ Allium source references the following third-party projects or endpoints for dis
 | Froststrap | [Repository](https://github.com/Froststrap/Froststrap) | Referenced Roblox bootstrapper | 
 | MaximumADHD Roblox FFlag Tracker | [Repository](https://github.com/MaximumADHD/Roblox-FFlag-Tracker) | FastFlag tracking data reference |
 | Roblox Client Tracker | [FVariables data](https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/refs/heads/roblox/FVariables.txt) | FastFlag-variable source |
-| souloveryall DataBase.json | [Data source](https://raw.githubusercontent.com/souloveryall/DataBase.json/refs/heads/main/database.json) | FastFlag database reference |
+| souloveryall DataBase.json | `souloveryall/DataBase.json` | Historical reference to a removed database; not a required available source |
 | souloveryall offsets.hpp | [Repository](https://github.com/souloveryall/offsets.hpp) | Offset data reference |
-| offsets.imtheo.lol | [FFlagsHex data](https://offsets.imtheo.lol/fflags.hpp) | Offset and FastFlag data reference |
+| offsets.imtheo.lol | [FastFlag offsets](https://offsets.imtheo.lol/fflags.hpp) | Configured version-checked backup offset source |
+| getvexor.fyi | [FastFlag offsets](https://getvexor.fyi/fflags.hpp) | Configured version-checked backup offset source |
+| Fishstrap | [Repository](https://github.com/fishstrap/fishstrap) | Supported bootstrapper discovery |
+| Bubblestrap | [Repository](https://github.com/ItzBloxxy/Bubblestrap) | Supported bootstrapper discovery |
+| Bloxstrap | [Repository](https://github.com/selvoxel/bloxstrap) | Supported bootstrapper discovery |
+| Voidstrap | [Repository](https://github.com/KloBraticc/Voidstrap) | Supported bootstrapper discovery |
 
-Note: External endpoints can change, become unavailable, or return different data without an Allium release.
+These references identify integrations or research/data sources; they do not imply ownership, endorsement, independence of providers, or inclusion of upstream project code. External endpoints can change or become unavailable. Local validated data takes priority over compatible external offsets.
 
 ## Icon and artwork
 
