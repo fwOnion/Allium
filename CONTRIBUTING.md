@@ -76,7 +76,7 @@ Discussion does not guarantee acceptance. Keeping the project understandable and
 3. Do not include runtime data, downloaded dependencies, secrets, or private source.
 4. Update documentation and the changelog when user-visible behavior changes.
 5. Parse changed PowerShell scripts before committing.
-6. Run the repository validator when applicable.
+6. Run the relevant manual checks and describe their results.
 7. Review the complete staged file list.
 8. Open a pull request with a clear summary and verification notes.
 9. Address review comments without force-pushing unrelated history.
@@ -96,14 +96,11 @@ $errors = $null
 $errors
 ```
 
-Run strict repository validation when both public release artifacts are present:
+Parse changed PowerShell scripts in their supported environments, exercise the affected behavior, and include the checks performed in the pull request. Parsing alone does not establish runtime correctness. Repository automation and helper scripts are not supplied.
 
-```powershell
-pwsh -NoProfile -File .\scripts\Test-Repository.ps1 `
-    -Root . `
-    -ExpectedVersion 1.0.0 `
-    -RequireReleaseArtifacts
-```
+## Release preparation
+
+Repository scripts keep their unversioned root names. v1.0.1 release assets are `Allium-1.0.1.ps1`, `Allium-Setup-1.0.1.ps1`, `Allium-v1.0.1.zip` and the separate `SHA256SUMS.txt`. The ZIP contains the two versioned scripts and `LICENSE` at its root. Prepare and publish releases manually through the GitHub website after reviewing the files and checksums. No automated release publisher is supplied.
 
 ## Repository hygiene
 
