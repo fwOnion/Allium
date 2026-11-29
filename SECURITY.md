@@ -1,6 +1,6 @@
 <div align="center">
 
-# Allium security policy
+# Allium Security Policy
 
 ### Private reporting, coordinated review, and safe diagnostics
 
@@ -83,13 +83,11 @@ Allium includes optional features that deserve additional care:
 
 - Process-memory application
 - Roblox process and version monitoring
-- Local hosts-file changes
-- Local certificate-authority material
-- HTTPS interception controls
+- Legacy hosts entries or certificate material retained from earlier releases
 - Dumps, address caches, and diagnostic bundles
 - Administrator-level setup actions
 
-Read [Security and privacy](docs/security-and-privacy.md) before enabling advanced features.
+HTTPS/proxy features are disabled in v1.0.1. The release does not automatically remove earlier hosts or certificate state. Read [Security and privacy](docs/security-and-privacy.md) before using advanced features.
 
 ## Safe handling reminders
 
