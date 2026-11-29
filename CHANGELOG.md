@@ -1,6 +1,6 @@
 <div align="center">
 
-# Allium changelog
+# Allium Changelog
 
 ### A human-readable history of notable Allium changes
 
