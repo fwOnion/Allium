@@ -25,7 +25,7 @@ Add notable changes here as they are merged. Remove empty categories when prepar
 ### Security
 -->
 
-## [1.0.1] - YYYY-MM-DD
+## [1.0.1] - 2026-11-29
 
 Mini correction update.
 
