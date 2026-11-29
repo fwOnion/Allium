@@ -13,7 +13,7 @@
 This guide walks through the complete process from downloading Allium to opening the launcher for the first time. The normal path uses File Explorer and does not require terminal commands.
 
 > [!IMPORTANT]
-> Use a Windows account that can approve administrator prompts. Keep `Allium-Setup.ps1` and `Allium.ps1` together in the same extracted folder.
+> Use a Windows account that can approve administrator prompts. Keep `Allium-Setup-1.0.1.ps1` and `Allium-1.0.1.ps1` together in the same extracted folder.
 
 ## Before you begin
 
@@ -24,7 +24,7 @@ This guide walks through the complete process from downloading Allium to opening
 - A user-writable installation folder
 - Permission to approve administrator actions
 
-ARM64 is not declared supported for Allium v1.0.0 because the current fallback installers are x64.
+ARM64 is not declared supported for Allium v1.0.1 because the current fallback installers are x64.
 
 ### What setup may change
 
@@ -34,7 +34,6 @@ Depending on the computer's current state, setup may:
 - Install Windows App SDK Runtime 1.6 for x64
 - Install or import Microsoft.PowerShell.PSResourceGet
 - Install WinUIShell 0.12.0 or later for all users
-- Download ZstdSharp.Port 0.8.8 into Allium's local dependency folder
 - Install Nunito and Sono fonts unless font installation is skipped
 - Set CurrentUser PowerShell execution policy to `Unrestricted`
 - Trust PowerShell Gallery for supported resource installation
@@ -49,28 +48,28 @@ Read [Security and privacy](security-and-privacy.md) before proceeding if any of
 
 1. Open the [latest Allium release](https://github.com/fwOnion/Allium/releases/latest).
 2. Scroll to **Assets**.
-3. Locate `Allium-v1.0.0.zip`.
-4. If provided, also locate `SHA256SUMS.txt`.
+3. Locate `Allium-v1.0.1.zip`.
+4. Also locate `SHA256SUMS.txt`.
 
 > [!CAUTION]
-> GitHub automatically shows **Source code (zip)** and **Source code (tar.gz)**. Those are repository snapshots. Download `Allium-v1.0.0.zip` for the normal Allium package.
+> GitHub automatically shows **Source code (zip)** and **Source code (tar.gz)**. Those are repository snapshots. Download `Allium-v1.0.1.zip` for the normal Allium package.
 
 ## Step 2: Download the release files
 
-1. Select `Allium-v1.0.0.zip`.
+1. Select `Allium-v1.0.1.zip`.
 2. Save the file to **Downloads** or another known folder.
-3. Download `SHA256SUMS.txt` if checksum verification is desired.
+3. Download `SHA256SUMS.txt` for checksum verification.
 4. Wait for both downloads to finish.
 
 Continue only when the ZIP came from the official Allium repository.
 
-## Step 3: Optionally verify the ZIP
+## Step 3: Verify the ZIP
 
 1. Open **Command Prompt**.
 2. Run:
 
 ```cmd
-certutil -hashfile "%USERPROFILE%\Downloads\Allium-v1.0.0.zip" SHA256
+certutil -hashfile "%USERPROFILE%\Downloads\Allium-v1.0.1.zip" SHA256
 ```
 
 3. Compare the displayed value with `SHA256SUMS.txt`.
@@ -83,7 +82,7 @@ If the ZIP was saved elsewhere, replace the path with the actual location.
 Recommended:
 
 ```text
-C:\Users\YOUR_NAME\Documents\Allium
+A writable Allium folder inside Documents
 ```
 
 Avoid running from:
@@ -97,7 +96,7 @@ Avoid running from:
 
 1. Open **File Explorer**.
 2. Open **Downloads** or the folder containing the ZIP.
-3. Right-select `Allium-v1.0.0.zip`.
+3. Right-select `Allium-v1.0.1.zip`.
 4. Select **Extract All**.
 5. Choose the permanent Allium folder.
 6. Select **Extract**.
@@ -106,15 +105,16 @@ Avoid running from:
 The folder should contain:
 
 ```text
-Allium-Setup.ps1
-Allium.ps1
+Allium-Setup-1.0.1.ps1
+Allium-1.0.1.ps1
+LICENSE
 ```
 
-Keep both files together. Setup locates `Allium.ps1` relative to its own folder.
+Keep both files together. Setup first locates `Allium-<its version>.ps1` beside itself, then accepts `Allium.ps1` for existing repository-layout installations.
 
 ## Step 6: Run setup
 
-1. Right-select `Allium-Setup.ps1`.
+1. Right-select `Allium-Setup-1.0.1.ps1`.
 2. Select **Run with PowerShell**.
 3. On Windows 11, if the option is missing:
    1. Select **Show more options**.
@@ -141,7 +141,6 @@ Setup can check:
 - PowerShell resource tooling
 - Execution policy
 - WinUIShell
-- ZstdSharp dependency bootstrap
 - Fonts
 - Allium data folders
 - Roblox or compatible bootstrapper discovery
@@ -155,6 +154,8 @@ When critical setup steps are complete:
 3. Approve an administrator prompt if Windows requests one.
 4. Allow first-launch data files to be created.
 5. Choose the desired launcher action.
+
+The screenshots below are from an earlier release and illustrate the general layout.
 
 ## First interface: Allium launcher
 
@@ -175,17 +176,28 @@ Allium can create a local `data` folder containing settings, flags, profiles, ca
 ### Method A: Verified launch through setup
 
 1. Open the Allium folder.
-2. Right-select `Allium-Setup.ps1`.
+2. Right-select `Allium-Setup-1.0.1.ps1`.
 3. Select **Run with PowerShell**.
 4. Let setup verify the installation.
 5. Select **Launch Allium**.
 
 ### Method B: Direct launch
 
-1. Open the Allium folder.
-2. Right-select `Allium.ps1`.
-3. Select **Run with PowerShell**.
-4. Approve an administrator prompt if it appears.
+Use PowerShell 7.4 or later:
+
+```powershell
+pwsh -NoProfile -File .\Allium-1.0.1.ps1
+```
+
+Windows PowerShell 5.1 can start setup; it is not the application runtime.
+
+## Updating an existing installation
+
+Close Allium and back up wanted profiles and configuration. Extract the v1.0.1 files into the chosen folder, keeping both scripts and `LICENSE` together. Preserve your existing `data`; do not download or share another user's data directory. Update shortcuts to the new script name.
+
+HTTPS/proxy features are disabled in v1.0.1. Existing hosts or certificate changes from an earlier release are not automatically undone. Review [Security and privacy](security-and-privacy.md).
+
+Release assets are named `Allium-1.0.1.ps1` and `Allium-Setup-1.0.1.ps1`. The repository retains `Allium.ps1` and `Allium-Setup.ps1` for existing raw URLs. Do not mix scripts from different releases.
 
 ## WinUIShell behavior
 
@@ -197,7 +209,7 @@ Allium can create a local `data` folder containing settings, flags, profiles, ca
 ## Verify an installation
 
 ```powershell
-pwsh -NoProfile -File .\Allium-Setup.ps1 -Verify
+pwsh -NoProfile -File .\Allium-Setup-1.0.1.ps1 -Verify
 ```
 
 ## Debug setup
@@ -205,7 +217,7 @@ pwsh -NoProfile -File .\Allium-Setup.ps1 -Verify
 If supported by the installed release:
 
 ```powershell
-pwsh -NoProfile -File .\Allium-Setup.ps1 -DebugTrace
+pwsh -NoProfile -File .\Allium-Setup-1.0.1.ps1 -DebugTrace
 ```
 
 Review generated output before sharing it. Remove usernames, private paths, account data, certificate details, and unrelated system information.
@@ -215,7 +227,7 @@ Review generated output before sharing it. Remove usernames, private paths, acco
 Back up wanted profiles or configuration first, then run:
 
 ```powershell
-pwsh -NoProfile -File .\Allium-Setup.ps1 -Uninstall
+pwsh -NoProfile -File .\Allium-Setup-1.0.1.ps1 -Uninstall
 ```
 
 The current uninstall workflow backs up and removes local `data`, removes known Allium-installed font files, and attempts to remove WinUIShell. It does not promise to remove every shared dependency or restore every system setting.
